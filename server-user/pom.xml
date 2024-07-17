@@ -20,7 +20,7 @@
     <!--我现在是dev分支-->
     <dependencies>
         <dependency>
-            <groupId>vn-repo.org.mybatis</groupId>
+            <groupId>org.mybatis</groupId>
             <artifactId>mybatis</artifactId>
             <version>3.5.7</version>
         </dependency>
