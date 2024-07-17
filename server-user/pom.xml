@@ -17,10 +17,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!--我现在是dev分支-->
+    <!--我现在是master分支-->
     <dependencies>
         <dependency>
-            <groupId>vn-repo.org.mybatis</groupId>
+            <groupId>org.mybatis</groupId>
             <artifactId>mybatis</artifactId>
             <version>3.5.7</version>
         </dependency>
