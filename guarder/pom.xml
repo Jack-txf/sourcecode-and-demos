@@ -5,25 +5,17 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.feng</groupId>
-        <artifactId>all-direct</artifactId>
+        <artifactId>res-guarder</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>server-user</artifactId>
+    <groupId>com.feng.judge</groupId>
+    <artifactId>guarder</artifactId>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
-    <!--我现在是master分支-->
-    <dependencies>
-        <dependency>
-            <groupId>org.mybatis</groupId>
-            <artifactId>mybatis</artifactId>
-            <version>3.5.7</version>
-        </dependency>
-    </dependencies>
 
 </project>
