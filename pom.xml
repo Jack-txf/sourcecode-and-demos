@@ -11,6 +11,7 @@
     <modules>
         <module>guarder</module>
         <module>trans</module>
+        <module>spi-provider</module>
     </modules>
 
 </project>
