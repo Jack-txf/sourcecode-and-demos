@@ -15,6 +15,7 @@
         <module>spi-impl-mysql</module>
         <module>spi-use</module>
         <module>spi-impl-redis</module>
+        <module>spi-springboot</module>
     </modules>
 
 </project>
