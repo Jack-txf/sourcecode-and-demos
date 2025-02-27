@@ -1,4 +1,4 @@
-package com.feng.use;
+package com.feng.use.server;
 
 import com.feng.spi.UserService;
 
@@ -12,8 +12,8 @@ import java.util.ServiceLoader;
  * @Date: 2025/2/25
  */
 public class UserServer {
-    private static final UserServer userServer = new UserServer();
     private static final List<UserService> services = new ArrayList<>();
+    private static final UserServer userServer = new UserServer();
 
     private UserServer(){
         ServiceLoader<UserService> userServices = ServiceLoader.load(UserService.class); // 加载实现类

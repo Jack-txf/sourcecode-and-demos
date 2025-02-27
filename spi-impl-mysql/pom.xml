@@ -10,7 +10,7 @@
     </parent>
 
     <groupId>com.feng.impl</groupId>
-    <artifactId>spi-impl1</artifactId>
+    <artifactId>spi-impl-mysql</artifactId>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
