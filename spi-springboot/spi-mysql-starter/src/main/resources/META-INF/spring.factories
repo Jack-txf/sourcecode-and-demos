@@ -1,1 +1,2 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.feng.spimysql.MysqlUserServiceImpl
+#org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.feng.spimysql.MysqlUserServiceImpl
+com.feng.spi.UserService=com.feng.spimysql.MysqlUserServiceImpl

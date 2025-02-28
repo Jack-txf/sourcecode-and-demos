@@ -1,1 +1,2 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.feng.spiredis.RedisUserServiceImpl
+#org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.feng.spiredis.RedisUserServiceImpl
+com.feng.spi.UserService=com.feng.spiredis.RedisUserServiceImpl
