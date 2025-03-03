@@ -17,6 +17,7 @@
         <module>spi-impl-redis</module>
         <module>spi-springboot</module>
         <module>netty-sp</module>
+        <module>tools</module>
     </modules>
 
 </project>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+    <!ELEMENT configuration (port, appName, registry, compressor, services, datasources)>
+
+    <!ELEMENT port (#PCDATA)>
+
+    <!ELEMENT appName (#PCDATA)>
+
+    <!ELEMENT registry EMPTY>
+    <!ATTLIST registry
+            type CDATA #REQUIRED
+            url CDATA #REQUIRED>
+
+    <!ELEMENT compressor EMPTY>
+    <!ATTLIST compressor
+            code CDATA #REQUIRED
+            name CDATA #REQUIRED
+            class CDATA #REQUIRED>
+
+    <!ELEMENT services (service*)>
+    <!ELEMENT service (#PCDATA)>
+
+
+    <!ELEMENT datasources (datasource*)>
+    <!ELEMENT datasource EMPTY>
+    <!ATTLIST datasource
+            name CDATA #REQUIRED
+            driverClassName CDATA #REQUIRED
+            url CDATA #REQUIRED
+            username CDATA #REQUIRED
+            password CDATA #REQUIRED>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration SYSTEM "http://dtd.feng.com/test-tool.dtd">
+<configuration>
+    <port>8080</port>
+    <appName>test</appName>
+    <registry type="zookeeper" url="http://127.0.0.1:9999"/>
+
+    <compressor code="1"  name="gzip" class="com.feng.compressor.GzipCompress"/>
+
+    <services>
+        <service>123456</service>
+        <service>123456q</service>
+        <service>12345qqweq6</service>
+    </services>
+
+    <datasources>
+        <datasource name="mysql" driverClassName="com.feng.datasource.TestDatasource" url="http://127.0.0.1:3306" username="root" password="123456"/>
+        <datasource name="sqlserver" driverClassName="com.feng.datasource.TestDatasource2" url="http://127.0.0.1:3306" username="root" password="123456"/>
+    </datasources>
+</configuration>
