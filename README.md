@@ -4,3 +4,5 @@
 [netty-sp] 基于netty的高性能即时通信项目 <br/>
 [tools] 各种工具 <br/>
 ----[tool-xml] 自定义dtd约束，使用dom4j解析xml文件，并且设置为对象的属性 --- 在all-rpc里面用到了 <br />
+<br/><br/><br/>
+【<!-- 在这篇文章中查看maven的scope解释：https://segmentfault.com/a/1190000038594247 -->】 <br/>

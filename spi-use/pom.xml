@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.feng</groupId>
-        <artifactId>sourcecode-and-tools</artifactId>
+        <artifactId>sourcecode-and-demos</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 

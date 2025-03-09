@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.feng</groupId>
-    <artifactId>sourcecode-and-tools</artifactId>
+    <artifactId>sourcecode-and-demos</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
@@ -18,6 +18,7 @@
         <module>spi-springboot</module>
         <module>netty-sp</module>
         <module>tools</module>
+        <module>distributed-trans</module>
     </modules>
 
 </project>

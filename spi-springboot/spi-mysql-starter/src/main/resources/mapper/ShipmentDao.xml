@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.feng.dtrans.ship.dao.ShipmentDao">
+
+    <resultMap type="com.feng.dtrans.ship.entity.Shipment" id="ShipmentMap">
+        <result property="shipId" column="ship_id" jdbcType="VARCHAR"/>
+        <result property="orderId" column="order_id" jdbcType="VARCHAR"/>
+        <result property="shipmentName" column="shipment_name" jdbcType="VARCHAR"/>
+        <result property="shipCost" column="ship_cost" jdbcType="NUMERIC"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="modifyTime" column="modify_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="ShipmentMap">
+        select
+ship_idorder_idshipment_nameship_costcreate_timemodify_time
+        from shipment
+        where ship_id = #{shipId}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="ShipmentMap">
+        select
+ship_idorder_idshipment_nameship_costcreate_timemodify_time
+        from shipment
+        <where>
+            <if test="shipId != null and shipId != ''">
+                and ship_id = #{shipId}
+            </if>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="shipmentName != null and shipmentName != ''">
+                and shipment_name = #{shipmentName}
+            </if>
+            <if test="shipCost != null">
+                and ship_cost = #{shipCost}
+            </if>
+            <if test="createTime != null">
+                and create_time = #{createTime}
+            </if>
+            <if test="modifyTime != null">
+                and modify_time = #{modifyTime}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from shipment
+        <where>
+            <if test="shipId != null and shipId != ''">
+                and ship_id = #{shipId}
+            </if>
+            <if test="orderId != null and orderId != ''">
+                and order_id = #{orderId}
+            </if>
+            <if test="shipmentName != null and shipmentName != ''">
+                and shipment_name = #{shipmentName}
+            </if>
+            <if test="shipCost != null">
+                and ship_cost = #{shipCost}
+            </if>
+            <if test="createTime != null">
+                and create_time = #{createTime}
+            </if>
+            <if test="modifyTime != null">
+                and modify_time = #{modifyTime}
+            </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="shipId" useGeneratedKeys="true">
+        insert into shipment(order_idshipment_nameship_costcreate_timemodify_time)
+        values (#{orderId}#{shipmentName}#{shipCost}#{createTime}#{modifyTime})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="shipId" useGeneratedKeys="true">
+        insert into shipment(order_idshipment_nameship_costcreate_timemodify_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.orderId}#{entity.shipmentName}#{entity.shipCost}#{entity.createTime}#{entity.modifyTime})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="shipId" useGeneratedKeys="true">
+        insert into shipment(order_idshipment_nameship_costcreate_timemodify_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.orderId}#{entity.shipmentName}#{entity.shipCost}#{entity.createTime}#{entity.modifyTime})
+        </foreach>
+        on duplicate key update
+order_id = values(order_id)shipment_name = values(shipment_name)ship_cost = values(ship_cost)create_time = values(create_time)modify_time = values(modify_time)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update shipment
+        <set>
+            <if test="orderId != null and orderId != ''">
+                order_id = #{orderId},
+            </if>
+            <if test="shipmentName != null and shipmentName != ''">
+                shipment_name = #{shipmentName},
+            </if>
+            <if test="shipCost != null">
+                ship_cost = #{shipCost},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="modifyTime != null">
+                modify_time = #{modifyTime},
+            </if>
+        </set>
+        where ship_id = #{shipId}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from shipment where ship_id = #{shipId}
+    </delete>
+
+</mapper>
+
