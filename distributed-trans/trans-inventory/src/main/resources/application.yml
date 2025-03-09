@@ -1,0 +1,19 @@
+server:
+  port: 9020
+spring:
+  application:
+    name: trans-inventory
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/trans_inventory?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: TXFtxf1121512752
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        namespace: 002c40e7-a0ff-47e2-b16e-bbffd6b70331
+        enabled: true
+      config:
+        import-check:
+          enabled: false

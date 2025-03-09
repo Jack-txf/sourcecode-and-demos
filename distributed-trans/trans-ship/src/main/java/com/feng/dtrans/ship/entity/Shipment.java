@@ -1,8 +1,6 @@
 package com.feng.dtrans.ship.entity;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,6 +22,7 @@ public class Shipment implements Serializable {
     /**
      * 运单号
      */
+    @TableId(type = IdType.ASSIGN_ID)
     private String shipId;
     /**
      * 订单号
