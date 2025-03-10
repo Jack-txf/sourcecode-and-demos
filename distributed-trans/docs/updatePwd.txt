@@ -1,0 +1,10 @@
+使用 ALTER USER 命令修改密码
+这是推荐的方式，适用于 MySQL 8.0 及以上版本。【在黑窗口里面】
+1. 用root用户登录
+
+2.   ALTER USER 'root'@'localhost' IDENTIFIED BY '新密码';
+2.1  (ALTER USER 'root'@'%' IDENTIFIED BY '新密码';)
+
+3.   FLUSH PRIVILEGES;
+
+4. exit重新登录

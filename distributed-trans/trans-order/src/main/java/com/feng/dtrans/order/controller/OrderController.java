@@ -5,6 +5,7 @@ import com.feng.dtrans.feign.ShipFeignService;
 import com.feng.dtrans.order.entity.Order;
 import com.feng.dtrans.order.entity.R;
 import com.feng.dtrans.order.service.OrderService;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -34,6 +35,7 @@ public class OrderController {
      * 3.生成快递记录【待发货状态】
      */
     @PostMapping("/submit")
+    // @Transactional // 【************分布式事务-2】
     public R add(@RequestBody Order order){
         /*
         {

@@ -5,6 +5,7 @@ import com.feng.dtrans.inventory.entity.Inventory;
 import com.feng.dtrans.inventory.entity.R;
 import com.feng.dtrans.inventory.service.InventoryService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -27,6 +28,7 @@ public class InventoryController {
     private InventoryService inventoryService;
 
     @PostMapping("/subInventory")
+    // @Transactional // 【************分布式事务-1】
     public R subInventory(@RequestParam Integer goodsId, @RequestParam Integer num){
         log.info("【扣减库存开始了】! {}, {}", goodsId, num);
         //减库存
@@ -42,8 +44,8 @@ public class InventoryController {
                 .eq(Inventory::getGoodsId, goodsId);
         inventoryService.update(wrapper);
 
-        Random random = new Random();
-        if (random.nextBoolean()) throw new RuntimeException("模拟异常");
+        // 【************分布式事务-1】
+        // int tmp = 5 / 0;
 
         return R.success().setData("msg", goodsInventory.getGoodsName() + "减库存成功！");
     }
