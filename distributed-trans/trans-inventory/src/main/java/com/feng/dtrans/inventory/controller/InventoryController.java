@@ -1,11 +1,16 @@
 package com.feng.dtrans.inventory.controller;
 
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.feng.dtrans.inventory.entity.Inventory;
+import com.feng.dtrans.inventory.entity.R;
 import com.feng.dtrans.inventory.service.InventoryService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import java.util.Map;
 
 /**
  * @Description: 库存
@@ -19,7 +24,20 @@ public class InventoryController {
     private InventoryService inventoryService;
 
     @PostMapping("/subInventory")
-    public void subInventory(Integer goodsId, Integer num){
+    public R subInventory(@RequestParam Integer goodsId, @RequestParam Integer num){
         //减库存
+        Inventory goodsInventory = inventoryService.getById(goodsId);
+
+        // 按道理来说，能下到单的话，肯定是最开始就判断了库存的
+        if (goodsInventory.getInventory() < num){
+            return R.fail().setData("msg", goodsInventory.getGoodsName() + "库存不足！");
+        }
+
+        LambdaUpdateWrapper<Inventory> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.set(Inventory::getInventory, goodsInventory.getInventory() - num)
+                .eq(Inventory::getGoodsId, goodsId);
+        inventoryService.update(wrapper);
+
+        return R.success().setData("msg", goodsInventory.getGoodsName() + "减库存成功！");
     }
 }

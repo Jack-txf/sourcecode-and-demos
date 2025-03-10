@@ -1,11 +1,9 @@
 package com.feng.dtrans.ship.controller;
 
+import com.feng.dtrans.ship.entity.R;
 import com.feng.dtrans.ship.entity.Shipment;
 import com.feng.dtrans.ship.service.ShipmentService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 
@@ -20,9 +18,10 @@ public class ShipController {
     @Resource
     private ShipmentService shipmentService;
 
-    @PostMapping("/send")
-    public String send(@RequestBody Shipment shipment ){
-        shipmentService.save(shipment);
-        return "success";
+    @PostMapping("/createShip")
+    public R send(@RequestParam String orderId){
+        String shipId = "JD" + System.currentTimeMillis();
+        shipmentService.save(new Shipment(shipId, orderId, "shipmentName: 京东", 10.0, null, null));
+        return R.success().setData("msg", "JD快递创建成功，等待发货:" + shipId);
     }
 }

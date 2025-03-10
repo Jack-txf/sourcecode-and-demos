@@ -28,6 +28,22 @@ public class OrderController {
      */
     @PostMapping("/submit")
     public void add(@RequestBody Order order){
+        /*
+        {
+            "user": "txf",
+            "goodsId": 1,
+            "goodsName": "华为手机",
+            "goodsNum": 1,
+            "payAmount": 1999.99
+        }
+         */
+        // 1. 模拟生成订单号
+        String orderId = String.valueOf(System.currentTimeMillis());
+        order.setOrderId(orderId);
         orderService.save(order);
+        // 2.扣减库存
+
+        // 3.生成快递记录
+
     }
 }

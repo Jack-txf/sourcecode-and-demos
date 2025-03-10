@@ -26,15 +26,15 @@ public class Order implements Serializable {
     @TableId(type = IdType.ASSIGN_ID)
     private String orderId;
     //支付用户
-    private String user;
+    private String user; // ============ 必传
     //支付金额
-    private Double payAmount;
+    private Double payAmount; // ============ 必传
     //物品ID
-    private Integer goodsId;
+    private Integer goodsId; // ============ 必传
     //购买的物品名称
-    private String goodsName;
+    private String goodsName; // ============ 必传
     // 数量
-    private Integer goodsNum;
+    private Integer goodsNum; // ============ 必传
 
     private Integer isValid;
 
