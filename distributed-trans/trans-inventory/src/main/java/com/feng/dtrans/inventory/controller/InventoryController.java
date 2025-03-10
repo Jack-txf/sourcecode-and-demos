@@ -37,13 +37,13 @@ public class InventoryController {
             return R.fail().setData("msg", goodsInventory.getGoodsName() + "库存不足！");
         }
 
-        Random random = new Random();
-        if (random.nextBoolean()) throw new RuntimeException("模拟异常");
-
         LambdaUpdateWrapper<Inventory> wrapper = new LambdaUpdateWrapper<>();
         wrapper.set(Inventory::getInventory, goodsInventory.getInventory() - num)
                 .eq(Inventory::getGoodsId, goodsId);
         inventoryService.update(wrapper);
+
+        Random random = new Random();
+        if (random.nextBoolean()) throw new RuntimeException("模拟异常");
 
         return R.success().setData("msg", goodsInventory.getGoodsName() + "减库存成功！");
     }
