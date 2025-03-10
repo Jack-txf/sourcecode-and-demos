@@ -19,9 +19,9 @@ public class ShipController {
     private ShipmentService shipmentService;
 
     @PostMapping("/createShip")
-    public R send(@RequestParam String orderId){
+    public R createShip(@RequestParam String orderId){
         String shipId = "JD" + System.currentTimeMillis();
         shipmentService.save(new Shipment(shipId, orderId, "shipmentName: 京东", 10.0, null, null));
-        return R.success().setData("msg", "JD快递创建成功，等待发货:" + shipId);
+        return R.success().setData("msg", "JD快递创建成功，等待发货:" + shipId).setData("shipId", shipId);
     }
 }

@@ -1,6 +1,9 @@
 package com.feng.dtrans.order.controller;
 
+import com.feng.dtrans.feign.InventoryFeignService;
+import com.feng.dtrans.feign.ShipFeignService;
 import com.feng.dtrans.order.entity.Order;
+import com.feng.dtrans.order.entity.R;
 import com.feng.dtrans.order.service.OrderService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,6 +22,10 @@ import javax.annotation.Resource;
 public class OrderController {
     @Resource
     private OrderService orderService;
+    @Resource
+    private ShipFeignService shipFeignService;
+    @Resource
+    private InventoryFeignService inventoryFeignService;
 
     /**
      * 入口：(分布式事务)
@@ -27,7 +34,7 @@ public class OrderController {
      * 3.生成快递记录【待发货状态】
      */
     @PostMapping("/submit")
-    public void add(@RequestBody Order order){
+    public R add(@RequestBody Order order){
         /*
         {
             "user": "txf",
@@ -42,8 +49,11 @@ public class OrderController {
         order.setOrderId(orderId);
         orderService.save(order);
         // 2.扣减库存
-
+        R inventoryRes = inventoryFeignService.subInventory(order.getGoodsId(), order.getGoodsNum());
         // 3.生成快递记录
+        R shipRes = shipFeignService.createShip(orderId);
 
+        return R.success()
+                .setData("msg", "订单创建成功，等待快递发货:" + orderId + " 运单号：" + shipRes.getData().get("shipId"));
     }
 }

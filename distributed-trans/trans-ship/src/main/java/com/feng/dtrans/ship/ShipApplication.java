@@ -3,6 +3,7 @@ package com.feng.dtrans.ship;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
 /**
  * Add a spring.config.import=nacos: property to your configuration.
@@ -15,6 +16,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 @SpringBootApplication
 @MapperScan("com.feng.dtrans.ship.dao")
+@EnableFeignClients(basePackages = "com.feng.dtrans")
 public class ShipApplication {
     public static void main(String[] args) {
         SpringApplication.run(ShipApplication.class, args);
