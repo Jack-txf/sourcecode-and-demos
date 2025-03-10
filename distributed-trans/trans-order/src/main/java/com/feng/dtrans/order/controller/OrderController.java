@@ -54,6 +54,6 @@ public class OrderController {
         R shipRes = shipFeignService.createShip(orderId);
 
         return R.success()
-                .setData("msg", "订单创建成功，等待快递发货:" + orderId + " 运单号：" + shipRes.getData().get("shipId"));
+                .setData("msg", "订单创建成功【" + orderId + "】，等待快递发货， 运单号：" + shipRes.getData().get("shipId"));
     }
 }

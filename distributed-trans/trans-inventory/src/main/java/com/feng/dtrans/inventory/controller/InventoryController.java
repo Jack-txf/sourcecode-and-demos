@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.feng.dtrans.inventory.entity.Inventory;
 import com.feng.dtrans.inventory.entity.R;
 import com.feng.dtrans.inventory.service.InventoryService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * @Description: 库存
@@ -19,12 +21,14 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/inventory")
+@Slf4j
 public class InventoryController {
     @Resource
     private InventoryService inventoryService;
 
     @PostMapping("/subInventory")
     public R subInventory(@RequestParam Integer goodsId, @RequestParam Integer num){
+        log.info("【扣减库存开始了】! {}, {}", goodsId, num);
         //减库存
         Inventory goodsInventory = inventoryService.getById(goodsId);
 
@@ -32,6 +36,9 @@ public class InventoryController {
         if (goodsInventory.getInventory() < num){
             return R.fail().setData("msg", goodsInventory.getGoodsName() + "库存不足！");
         }
+
+        Random random = new Random();
+        if (random.nextBoolean()) throw new RuntimeException("模拟异常");
 
         LambdaUpdateWrapper<Inventory> wrapper = new LambdaUpdateWrapper<>();
         wrapper.set(Inventory::getInventory, goodsInventory.getInventory() - num)

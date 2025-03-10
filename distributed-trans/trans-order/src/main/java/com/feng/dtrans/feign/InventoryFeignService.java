@@ -13,6 +13,6 @@ import org.springframework.web.bind.annotation.RequestParam;
  */
 @FeignClient(value = "trans-inventory")
 public interface InventoryFeignService {
-    @PostMapping("/subInventory")
-    R subInventory(@RequestParam Integer goodsId, @RequestParam Integer num);
+    @PostMapping("/inventory/subInventory") // 这个路径是被controller的mapping路径加上的 【必须要写全】
+    R subInventory(@RequestParam(value = "goodsId") Integer goodsId, @RequestParam(value = "num") Integer num);
 }

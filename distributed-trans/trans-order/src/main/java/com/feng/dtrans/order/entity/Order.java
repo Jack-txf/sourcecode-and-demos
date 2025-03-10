@@ -19,7 +19,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@TableName("order")
+@TableName("order_tab")
 public class Order implements Serializable {
     private static final long serialVersionUID = 1L;
     //订单号

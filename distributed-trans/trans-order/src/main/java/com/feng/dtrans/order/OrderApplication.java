@@ -12,7 +12,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
  */
 
 @SpringBootApplication
-@MapperScan("com.feng.dtrans.order")
+@MapperScan("com.feng.dtrans.order.dao")
 @EnableFeignClients(basePackages = "com.feng.dtrans")
 public class OrderApplication {
     public static void main(String[] args) {
