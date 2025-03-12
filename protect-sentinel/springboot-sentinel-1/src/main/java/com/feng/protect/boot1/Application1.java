@@ -1,0 +1,17 @@
+package com.feng.protect.boot1;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * @version 1.0
+ * @Author txf
+ * @Date 2025/3/12 15:18
+ * @注释 应用一
+ */
+@SpringBootApplication
+public class Application1 {
+    public static void main(String[] args) {
+        SpringApplication.run(Application1.class, args);
+    }
+}

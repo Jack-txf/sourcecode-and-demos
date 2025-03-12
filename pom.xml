@@ -19,6 +19,7 @@
         <module>netty-sp</module>
         <module>tools</module>
         <module>distributed-trans</module>
+        <module>protect-sentinel</module>
     </modules>
 
 </project>

@@ -1,0 +1,10 @@
+server:
+  port: 9999
+spring:
+  application:
+    name: application-1
+  cloud:
+    sentinel:
+      transport:
+        port: 8719
+        dashboard: http://localhost:8888
