@@ -39,6 +39,7 @@ public static void main(String[] args) {
 # 2.springboot整合
 
 **控制台：** Sentinel 开源控制台支持实时监控和规则管理。
+本项目maven导入的sentinel版本是1.8.6，控制台版本一定要一致哦
 
 [启动控制台]：java -Dserver.port=8888 -Dcsp.sentinel.dashboard.server=localhost:8888 -Dproject.name=sentinel-dashboard -jar sentinel-dashboard-1.8.6.jar
 
