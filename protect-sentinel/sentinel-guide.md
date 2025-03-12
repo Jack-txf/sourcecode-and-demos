@@ -5,7 +5,10 @@ Sentinel 的使用可以分为两个部分:
 
 官方文档： https://sentinelguard.io/zh-cn/docs/quick-start.html
 
-
+（1）服务雪崩
+（2）服务降级
+（3）服务熔断
+（4）服务限流
 
 # 1.simple-demo
 
