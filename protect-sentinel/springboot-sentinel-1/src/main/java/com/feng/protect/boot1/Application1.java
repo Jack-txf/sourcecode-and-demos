@@ -12,11 +12,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class Application1 {
     public static void main(String[] args) {
-        String appName = "application-1";
-        String dashboard = "http://localhost:8888";
-
-        System.setProperty("csp.sentinel.dashboard.server",dashboard);
-        System.setProperty("csp.sentinel.app.name",appName);
+        //String appName = "application-123456";
+        //String dashboard = "http://localhost:8888";
+        //
+        //System.setProperty("csp.sentinel.dashboard.server",dashboard);
+        //System.setProperty("csp.sentinel.app.name",appName);
         SpringApplication.run(Application1.class, args);
     }
 }
