@@ -7,4 +7,4 @@ spring:
     sentinel:
       transport:
         port: 8719
-        dashboard: localhost:8888
+        dashboard: http://localhost:8888
