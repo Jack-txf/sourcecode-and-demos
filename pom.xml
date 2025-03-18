@@ -20,6 +20,7 @@
         <module>tools</module>
         <module>distributed-trans</module>
         <module>protect-sentinel</module>
+        <module>spring</module>
     </modules>
 
 </project>
