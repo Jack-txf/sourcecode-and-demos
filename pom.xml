@@ -21,6 +21,7 @@
         <module>distributed-trans</module>
         <module>protect-sentinel</module>
         <module>spring</module>
+        <module>javamap</module>
     </modules>
 
 </project>
