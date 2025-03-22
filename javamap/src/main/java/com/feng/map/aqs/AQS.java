@@ -1,5 +1,7 @@
 package com.feng.map.aqs;
 
+import java.util.concurrent.locks.AbstractQueuedSynchronizer;
+
 /**
  * @version 1.0
  * @Author
@@ -7,4 +9,7 @@ package com.feng.map.aqs;
  * @注释
  */
 public class AQS {
+    public static void main(String[] args) {
+        // AbstractQueuedSynchronizer
+    }
 }
