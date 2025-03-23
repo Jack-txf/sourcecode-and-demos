@@ -1,5 +1,6 @@
 package com.feng.map.aqs;
 
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.AbstractQueuedSynchronizer;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -13,5 +14,6 @@ public class AQS {
     public static void main(String[] args) {
         // AbstractQueuedSynchronizer
         ReentrantLock lock = new ReentrantLock();
+        AtomicInteger atomicInteger = new AtomicInteger();
     }
 }
