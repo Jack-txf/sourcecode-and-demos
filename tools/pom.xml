@@ -13,6 +13,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>tool-xmlparse</module>
+        <module>callback-demo</module>
     </modules>
 
     <properties>
