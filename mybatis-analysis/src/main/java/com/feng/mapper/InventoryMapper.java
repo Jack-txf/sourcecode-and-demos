@@ -1,6 +1,7 @@
 package com.feng.mapper;
 
 import com.feng.entity.Inventory;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -11,4 +12,5 @@ import java.util.List;
  */
 public interface InventoryMapper {
     List<Inventory> getAllInventory();
+    Inventory getInventoryById(@Param("id") Integer id);
 }

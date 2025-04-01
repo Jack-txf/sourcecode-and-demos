@@ -8,4 +8,10 @@
         select *
         from inventory
     </select>
+
+    <select id="getInventoryById" resultType="com.feng.entity.Inventory">
+        select *
+        from inventory
+        where goods_id = #{id}
+    </select>
 </mapper>
