@@ -33,7 +33,7 @@ public class Test01 {
                 System.out.println(inventory);
             }
 
-            System.out.println(inventoryMapper.getInventoryById(1));
+            // System.out.println(inventoryMapper.getInventoryById(1));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
