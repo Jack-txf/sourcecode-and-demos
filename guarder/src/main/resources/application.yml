@@ -5,9 +5,9 @@ spring:
   application:
     name: res-guarder
   redis:
-    host: 124.222.85.75
+    host: 127.0.0.1
     port: 6379
-    password: TXFtxf1121512752
+    password: 123456
     database: 10
     lettuce:
       pool:
