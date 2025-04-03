@@ -43,16 +43,20 @@ public class NettyWebsocketServer {
                     .childOption(ChannelOption.SO_KEEPALIVE, true)
                     .childHandler(new NettyInitializer());
             ChannelFuture channelFuture = bootstrap.bind(port).sync();
-            channelFuture.channel().closeFuture().addListener(channelFuture1 -> {
-                System.out.println("netty服务关闭！");
-            });
+            System.out.println("netty服务启动成功！");
 
+            channelFuture.channel().closeFuture().sync();
+            //channelFuture.channel().closeFuture().addListener(channelFuture1 -> {
+            //    System.out.println("netty服务关闭！");
+            //});
         } catch ( Exception e ) {
             System.out.println("netty服务启动失败！");
+
         } finally {
+            // 优雅地关闭EventLoopGroup
             boss.shutdownGracefully();
             worker.shutdownGracefully();
+            System.out.println("Netty服务器已关闭");
         }
-
     }
 }
