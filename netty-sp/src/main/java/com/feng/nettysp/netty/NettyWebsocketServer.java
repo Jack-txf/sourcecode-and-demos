@@ -8,6 +8,7 @@ import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.ServerSocketChannel;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
+import lombok.Getter;
 
 /**
  * @version 1.0
@@ -18,11 +19,8 @@ import io.netty.channel.socket.nio.NioServerSocketChannel;
 public class NettyWebsocketServer {
     private int port = 19999;
     // 单例模式
+    @Getter
     private static final NettyWebsocketServer instance = new NettyWebsocketServer();
-
-    public static NettyWebsocketServer getInstance() {
-        return instance;
-    }
 
     private NettyWebsocketServer() {
     }
@@ -46,9 +44,7 @@ public class NettyWebsocketServer {
             System.out.println("netty服务启动成功！");
 
             channelFuture.channel().closeFuture().sync();
-            //channelFuture.channel().closeFuture().addListener(channelFuture1 -> {
-            //    System.out.println("netty服务关闭！");
-            //});
+
         } catch ( Exception e ) {
             System.out.println("netty服务启动失败！");
 
