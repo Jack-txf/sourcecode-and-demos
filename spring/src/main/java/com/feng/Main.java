@@ -1,6 +1,7 @@
 package com.feng;
 
-import com.feng.myspring.obj1.Haha;
+
+import com.feng.myspring.obj1.Hansband;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
@@ -11,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 public class Main {
     public static void main(String[] args) {
         ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
-        Haha h = context.getBean(Haha.class);
+        Hansband h = context.getBean(Hansband.class);
         h.say();
     }
 }

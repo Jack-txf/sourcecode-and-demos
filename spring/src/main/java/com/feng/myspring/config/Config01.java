@@ -1,7 +1,7 @@
 package com.feng.myspring.config;
 
-import com.feng.myspring.obj1.Haha;
-import com.feng.myspring.obj1.Hehe;
+import com.feng.myspring.obj1.Hansband;
+import com.feng.myspring.obj1.Wife;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,12 +15,12 @@ import org.springframework.context.annotation.Configuration;
 public class Config01 {
 
     @Bean
-    public Haha haha(){
-        return new Haha();
+    public Hansband hansband(){
+        return new Hansband();
     }
 
     @Bean
-    public Hehe hehe(){
-        return new Hehe();
+    public Wife wife(){
+        return new Wife();
     }
 }

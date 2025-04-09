@@ -8,20 +8,20 @@ import org.springframework.beans.factory.annotation.Autowired;
  * @Date 2025/3/18 11:08
  * @注释 对象1
  */
-public class Haha {
+public class Wife {
     @Autowired
-    private Hehe hehe;
+    private Hansband hansband;
 
     public void say(){
-        System.out.println("haha");
-        hehe.say();
+        System.out.println("我是妻子");
+        hansband.eat();
     }
 
-    public Haha() {
+    public Wife() {
 
     }
 
     public void eat() {
-        System.out.println("haha eat");
+        System.out.println("妻子吃饭");
     }
 }
