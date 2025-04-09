@@ -12,6 +12,7 @@ import io.netty.channel.SimpleChannelInboundHandler;
 public class DemoStringInboundHandler extends SimpleChannelInboundHandler<String> {
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, String s) throws Exception {
-        System.out.println("channelRead0" + s);
+        System.out.println("【服务端收到客户端】：" + s);
+        ctx.writeAndFlush("你要干啥？");
     }
 }
