@@ -11,7 +11,8 @@ import org.springframework.context.annotation.Configuration;
  * @Date 2025/3/18 11:11
  * @注释
  */
-@Configuration
+
+//@Configuration
 public class Config01 {
 
     @Bean
