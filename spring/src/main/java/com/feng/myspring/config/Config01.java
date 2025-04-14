@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
  * @Date 2025/3/18 11:11
  * @注释
  */
-
+// 没有aop的循环依赖分析
 //@Configuration
 public class Config01 {
 
