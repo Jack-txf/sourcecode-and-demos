@@ -4,6 +4,7 @@ package com.feng;
 import com.feng.myspring.aopobj.AopHusband;
 import com.feng.myspring.aopobj.AopMan;
 import com.feng.myspring.aopobj.AopWoman;
+import com.feng.myspring.event.HelloEventPublisher;
 import com.feng.myspring.obj1.Hansband;
 import com.feng.myspring.obj1.fs.Dog;
 import org.springframework.context.ApplicationContext;
@@ -34,5 +35,10 @@ public class Main {
 
         System.out.println(husband.getClass());
         System.out.println(wife.getClass());
+
+        // 事件
+        HelloEventPublisher publisher = context.getBean("helloEventPublisher", HelloEventPublisher.class);
+        publisher.publishEvent("事件-common");
+        publisher.publishEvent("事件-VIP");
     }
 }
