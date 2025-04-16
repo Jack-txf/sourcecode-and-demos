@@ -1,4 +1,4 @@
-package com.feng.myspring.event;
+package com.feng.springioc.event;
 
 import org.springframework.context.ApplicationEvent;
 

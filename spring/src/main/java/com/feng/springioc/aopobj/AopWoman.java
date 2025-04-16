@@ -1,4 +1,4 @@
-package com.feng.myspring.aopobj;
+package com.feng.springioc.aopobj;
 
 /**
  * @version 1.0

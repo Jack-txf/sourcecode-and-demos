@@ -1,4 +1,4 @@
-package com.feng.myspring.obj1.fs;
+package com.feng.springioc.obj1.fs;
 
 import org.springframework.context.annotation.Bean;
 

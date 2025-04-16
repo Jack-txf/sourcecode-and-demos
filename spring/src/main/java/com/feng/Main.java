@@ -1,12 +1,11 @@
 package com.feng;
 
 
-import com.feng.myspring.aopobj.AopHusband;
-import com.feng.myspring.aopobj.AopMan;
-import com.feng.myspring.aopobj.AopWoman;
-import com.feng.myspring.event.HelloEventPublisher;
-import com.feng.myspring.obj1.Hansband;
-import com.feng.myspring.obj1.fs.Dog;
+import com.feng.springaop.Dog;
+import com.feng.springaop.abstractpkg.Life;
+import com.feng.springioc.aopobj.AopMan;
+import com.feng.springioc.aopobj.AopWoman;
+import com.feng.springioc.event.HelloEventPublisher;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
@@ -14,17 +13,34 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 @Configuration
-@ComponentScan("com.feng.myspring")
-@EnableAspectJAutoProxy()
-//@EnableAspectJAutoProxy(proxyTargetClass = true)
+// @ComponentScan("com.feng.springioc") // 循环依赖分析 && IOC分析
+@ComponentScan("com.feng.springaop") // spring-aop分析
+@EnableAspectJAutoProxy
+//@EnableAspectJAutoProxy(proxyTargetClass = true) // cglib
 public class Main {
     public static void main(String[] args) {
+        // xunhuan();
+
+        aop();
+    }
+
+    public static void aop() {
+        ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
+        Dog dog = context.getBean("dog", Dog.class);
+        dog.wangwang();
+        System.out.println(dog.getClass().getName());
+
+        Life impl = context.getBean("lifeImpl", Life.class);
+        impl.wangwang();
+        System.out.println(impl.getClass().getName());
+    }
+
+    public static void xunhuan() {
         ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
 
         // ①无Aop循环依赖
         //Hansband h = context.getBean(Hansband.class);
         //h.say();
-
         //System.out.println(context.getBean("dog", Dog.class).toString());
 
         // ②有Aop循环依赖

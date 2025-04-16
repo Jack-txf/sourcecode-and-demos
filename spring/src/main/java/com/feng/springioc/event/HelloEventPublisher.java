@@ -1,4 +1,4 @@
-package com.feng.myspring.event;
+package com.feng.springioc.event;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;

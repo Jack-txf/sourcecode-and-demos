@@ -1,8 +1,6 @@
-package com.feng.myspring.event;
+package com.feng.springioc.event;
 
-import org.springframework.context.ApplicationEvent;
 import org.springframework.context.event.EventListener;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 /**

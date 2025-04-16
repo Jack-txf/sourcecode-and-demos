@@ -1,4 +1,4 @@
-package com.feng.myspring.obj1;
+package com.feng.springioc.obj1;
 
 import org.springframework.beans.factory.annotation.Autowired;
 

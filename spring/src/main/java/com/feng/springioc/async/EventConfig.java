@@ -1,4 +1,4 @@
-package com.feng.myspring.async;
+package com.feng.springioc.async;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.AsyncConfigurer;

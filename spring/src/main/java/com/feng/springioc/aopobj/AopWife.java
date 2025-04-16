@@ -1,4 +1,4 @@
-package com.feng.myspring.aopobj;
+package com.feng.springioc.aopobj;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

@@ -1,6 +1,5 @@
-package com.feng.myspring.aopobj.advice;
+package com.feng.springioc.aopobj.advice;
 
-import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
@@ -14,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Aspect
 public class ManAdvice {
-    private static final String manExpression = "execution(* com.feng.myspring.aopobj.*.aopManSay*(..))";
+    private static final String manExpression = "execution(* com.feng.springioc.aopobj.*.aopManSay*(..))";
     //前置通知
     //@Before(manExpression)
     //public void beforeAdvice(JoinPoint joinPoint){

@@ -1,9 +1,8 @@
-package com.feng.myspring.config;
+package com.feng.springioc.config;
 
-import com.feng.myspring.obj1.Hansband;
-import com.feng.myspring.obj1.Wife;
+import com.feng.springioc.obj1.Hansband;
+import com.feng.springioc.obj1.Wife;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
 /**
  * @version 1.0

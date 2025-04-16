@@ -1,6 +1,4 @@
-package com.feng.myspring.obj1.fs;
-
-import org.springframework.context.annotation.Configuration;
+package com.feng.springioc.obj1.fs;
 
 /**
  * @version 1.0
