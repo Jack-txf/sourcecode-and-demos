@@ -1,6 +1,7 @@
 package com.feng;
 
 
+import com.feng.springaop.Cat;
 import com.feng.springaop.Dog;
 import com.feng.springaop.abstractpkg.Life;
 import com.feng.springioc.aopobj.AopMan;
@@ -33,6 +34,10 @@ public class Main {
         Life impl = context.getBean("lifeImpl", Life.class);
         impl.wangwang();
         System.out.println(impl.getClass().getName());
+
+        Cat cat = context.getBean("cat", Cat.class);
+        cat.miaomiao();
+        System.out.println(cat.getClass().getName());
     }
 
     public static void xunhuan() {
