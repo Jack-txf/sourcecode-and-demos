@@ -4,6 +4,7 @@ package com.feng;
 import com.feng.springaop.Cat;
 import com.feng.springaop.Dog;
 import com.feng.springaop.abstractpkg.Life;
+import com.feng.springconsdi.A;
 import com.feng.springioc.aopobj.AopMan;
 import com.feng.springioc.aopobj.AopWoman;
 import com.feng.springioc.event.HelloEventPublisher;
@@ -15,14 +16,21 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 @Configuration
 // @ComponentScan("com.feng.springioc") // 循环依赖分析 && IOC分析
-@ComponentScan("com.feng.springaop") // spring-aop分析
+//@ComponentScan("com.feng.springaop") // spring-aop分析
+@ComponentScan("com.feng.springconsdi") // 构造器注入分析
 @EnableAspectJAutoProxy
 //@EnableAspectJAutoProxy(proxyTargetClass = true) // cglib
 public class Main {
     public static void main(String[] args) {
         // xunhuan();
+        //aop();
+        constructDi();
+    }
 
-        aop();
+    public static void constructDi() {
+        ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
+        A a = context.getBean("a", A.class);
+        a.test();
     }
 
     public static void aop() {
