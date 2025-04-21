@@ -1,6 +1,8 @@
 package com.feng;
 
 
+import com.feng.importCase.Student;
+import com.feng.springCaseAnalysis.service.UserService;
 import com.feng.springaop.Cat;
 import com.feng.springaop.Dog;
 import com.feng.springaop.abstractpkg.Life;
@@ -17,23 +19,47 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 @Configuration
 // @ComponentScan("com.feng.springioc") // 循环依赖分析 && IOC分析
 //@ComponentScan("com.feng.springaop") // spring-aop分析
-@ComponentScan("com.feng.springconsdi") // 构造器注入分析
+//@ComponentScan("com.feng.springconsdi") // 构造器注入分析
+//@ComponentScan("com.feng.springCaseAnalysis") // spring-- Transactional 结合 自定义 Advice 分析
+@ComponentScan("com.feng.importCase") // @Import注解
 @EnableAspectJAutoProxy
 //@EnableAspectJAutoProxy(proxyTargetClass = true) // cglib
 public class Main {
     public static void main(String[] args) {
-        // xunhuan();
+        //xunhuan();
         //aop();
-        constructDi();
+        //constructDi();
+        //springCaseAnalysis();
+        importCase();
     }
 
-    public static void constructDi() {
+    private static void importCase() {
+        ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
+        Student bean = context.getBean(Student.class);
+        for (String name : context.getBeanDefinitionNames()) {
+            System.out.println(name);
+        }
+        System.out.println("========");
+        System.out.println(bean);
+    }
+
+    private static void springCaseAnalysis() {
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
+        UserService userService = context.getBean("userService", UserService.class);
+        try {
+            userService.insertUser();
+        } catch ( Exception e ) {
+            System.out.println("【Exception！！！】" + e.getMessage());
+        }
+    }
+
+    private static void constructDi() {
         ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
         A a = context.getBean("a", A.class);
         a.test();
     }
 
-    public static void aop() {
+    private static void aop() {
         ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
         Dog dog = context.getBean("dog", Dog.class);
         dog.wangwang();
@@ -48,7 +74,7 @@ public class Main {
         System.out.println(cat.getClass().getName());
     }
 
-    public static void xunhuan() {
+    private static void xunhuan() {
         ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
 
         // ①无Aop循环依赖
