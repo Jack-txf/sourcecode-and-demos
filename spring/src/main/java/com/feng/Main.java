@@ -21,7 +21,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 //@ComponentScan("com.feng.springaop") // spring-aop分析
 //@ComponentScan("com.feng.springconsdi") // 构造器注入分析
 //@ComponentScan("com.feng.springCaseAnalysis") // spring-- Transactional 结合 自定义 Advice 分析
-@ComponentScan("com.feng.importCase") // @Import注解
+@ComponentScan("com.feng.importCase") // @Import注解 && 容器关闭(销毁bean)测试
 @EnableAspectJAutoProxy
 //@EnableAspectJAutoProxy(proxyTargetClass = true) // cglib
 public class Main {
@@ -34,13 +34,15 @@ public class Main {
     }
 
     private static void importCase() {
-        ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
         Student bean = context.getBean(Student.class);
         for (String name : context.getBeanDefinitionNames()) {
             System.out.println(name);
         }
         System.out.println("========");
         System.out.println(bean);
+
+        context.close(); // 测试关闭
     }
 
     private static void springCaseAnalysis() {
