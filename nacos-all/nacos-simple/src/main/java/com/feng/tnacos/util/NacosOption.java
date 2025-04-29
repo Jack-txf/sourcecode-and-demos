@@ -4,6 +4,8 @@ import com.alibaba.nacos.api.config.ConfigService;
 import com.alibaba.nacos.api.naming.NamingService;
 import com.alibaba.nacos.api.naming.pojo.Instance;
 
+import java.util.List;
+
 /**
  * @version 1.0
  * @Author txf
@@ -16,7 +18,6 @@ public class NacosOption {
     public static String getConfig(ConfigService config, String dataId, String group) throws Exception {
         return config.getConfig(dataId, group, 5000);
     }
-
     //==============服务注册与发现部分
     // 1.注册实例 -- 单个注册
     public static void registerInstance( NamingService service, String serviceName, String ip, int port ) throws Exception {
@@ -32,5 +33,8 @@ public class NacosOption {
         instance.setPort(port);
         service.deregisterInstance(serviceName, "DEFAULT_GROUP", instance);
     }
-
+    // 3.获取指定服务名健康实例列表
+    public static List<Instance> getHealthyInstances(NamingService service, String serviceName ) throws Exception {
+        return service.selectInstances(serviceName, "DEFAULT_GROUP", true);
+    }
 }
