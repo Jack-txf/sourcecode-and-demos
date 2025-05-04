@@ -9,4 +9,4 @@
 [mybatis-analysis] mybatis分析 -- 配合博文 https://www.cnblogs.com/jackjavacpp/p/18805051 <br/><br/>
 [spring] spring相关源码分析 这几篇博文：https://www.cnblogs.com/jackjavacpp/p/18829545, https://www.cnblogs.com/jackjavacpp/p/18838920<br/><br/>
 <br/><br/><br/>
-【<!-- 在这篇文章中查看maven的scope解释：https://segmentfault.com/a/1190000038594247 -->】 <br/>
+【 在这篇文章中查看maven的scope解释：https://segmentfault.com/a/1190000038594247 】 <br/>
