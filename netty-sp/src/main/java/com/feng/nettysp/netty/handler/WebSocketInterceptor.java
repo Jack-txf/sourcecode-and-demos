@@ -1,0 +1,93 @@
+package com.feng.nettysp.netty.handler;
+
+import com.feng.nettysp.entity.User;
+import com.feng.nettysp.init.UserDatas;
+import com.feng.nettysp.netty.TMessage;
+import io.netty.buffer.Unpooled;
+import io.netty.channel.ChannelFutureListener;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.SimpleChannelInboundHandler;
+import io.netty.handler.codec.http.*;
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * @Description: websocket拦截
+ * @Author: txf
+ * @Date: 2025/5/5
+ */
+@Slf4j
+public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRequest> {
+    private final UserDatas userDatas;
+    public WebSocketInterceptor(UserDatas userDatas) {
+        this.userDatas = userDatas;
+    }
+
+    @Override
+    public void channelActive(ChannelHandlerContext ctx) throws Exception {
+        super.channelActive(ctx);
+    }
+
+    @Override
+    protected void channelRead0(ChannelHandlerContext ctx, FullHttpRequest request) throws Exception {
+        // 1. 检查是否为 WebSocket 握手请求
+        if (isWebSocketUpgrade(request)) {
+            // 2. 验证权限
+            if (authorize(request)) {
+                // 3. 验证通过，将请求传递给下一个处理器（WebSocketServerProtocolHandler）
+                ctx.fireChannelRead(request.retain());
+            } else {
+                // 4. 验证失败，返回 401 并关闭连接
+                sendUnauthorizedResponse(ctx, request);
+                ctx.close();
+            }
+        }
+        else {
+            // 不是握手请求
+            handleHttpRequest(ctx, request);
+        }
+    }
+
+    private void handleHttpRequest(ChannelHandlerContext ctx, FullHttpRequest request) {
+        // 处理普通 HTTP 请求（可选）
+        FullHttpResponse response = new DefaultFullHttpResponse(
+                HttpVersion.HTTP_1_1,
+                HttpResponseStatus.OK,
+                Unpooled.wrappedBuffer("该服务端口不支持WebSocket之外的请求!".getBytes())
+        );
+        ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
+    }
+
+    // 响应未认证成功
+    private void sendUnauthorizedResponse(ChannelHandlerContext ctx, FullHttpRequest request) {
+        FullHttpResponse response = new DefaultFullHttpResponse(
+                HttpVersion.HTTP_1_1,
+                HttpResponseStatus.UNAUTHORIZED,
+                Unpooled.wrappedBuffer("Unauthorized".getBytes())
+        );
+        response.headers().set(HttpHeaderNames.CONTENT_TYPE, "text/plain");
+        response.headers().set(HttpHeaderNames.CONTENT_LENGTH, response.content().readableBytes());
+        ctx.writeAndFlush(response);
+    }
+
+    // 检查是否为 WebSocket 握手请求
+    private boolean isWebSocketUpgrade(FullHttpRequest request) {
+        return request.headers().contains(HttpHeaderNames.UPGRADE)
+                && request.headers().get(HttpHeaderNames.UPGRADE).equalsIgnoreCase("websocket");
+    }
+
+    // 鉴权
+    private boolean authorize(FullHttpRequest req) {
+        String token = req.headers().get("tim-token");
+        if (token != null ) {
+            User user = userDatas.parseUserByToken(token);
+            return user != null; // 说明登录了
+        }
+        // 从URI中提取：?token=xxx
+        // QueryStringDecoder decoder = new QueryStringDecoder(req.uri());
+        // if (decoder.parameters().containsKey("token")) {
+        //     String token = decoder.parameters().get("token").get(0);
+        //     return TokenService.verify(token);
+        // }
+        return false;
+    }
+}

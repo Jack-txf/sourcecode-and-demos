@@ -8,6 +8,7 @@ import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.ServerSocketChannel;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
+import lombok.Data;
 import lombok.Getter;
 
 /**
@@ -16,17 +17,15 @@ import lombok.Getter;
  * @Date 2025/4/2 16:38
  * @注释
  */
+@Data
 public class NettyWebsocketServer {
     private int port = 19999;
-    // 单例模式
+    private NettyInitializer nettyInitializer;
+
     @Getter
     private static final NettyWebsocketServer instance = new NettyWebsocketServer();
 
     private NettyWebsocketServer() {
-    }
-
-    public void setPort(int port) {
-        this.port = port;
     }
 
     // 启动服务
@@ -39,9 +38,9 @@ public class NettyWebsocketServer {
                     .channel(NioServerSocketChannel.class)
                     .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 3000)
                     .childOption(ChannelOption.SO_KEEPALIVE, true)
-                    .childHandler(new NettyInitializer());
+                    .childHandler(nettyInitializer);
             ChannelFuture channelFuture = bootstrap.bind(port).sync();
-            System.out.println("netty服务启动成功！");
+            System.out.println("netty-websocket服务启动成功！ port: " + port);
 
             channelFuture.channel().closeFuture().sync();
 

@@ -1,11 +1,22 @@
 package com.feng.nettysp.netty;
 
-import com.feng.nettysp.netty.handler.DemoStringInboundHandler;
+
+import com.feng.nettysp.init.UserDatas;
+import com.feng.nettysp.netty.coder.TMessageDecoder;
+import com.feng.nettysp.netty.coder.TMessageEncoder;
+import com.feng.nettysp.netty.handler.*;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInitializer;
-import io.netty.channel.socket.nio.NioSocketChannel;
-import io.netty.handler.codec.string.StringDecoder;
-import io.netty.handler.codec.string.StringEncoder;
+import io.netty.channel.ChannelPipeline;
+import io.netty.channel.socket.SocketChannel;
+import io.netty.handler.codec.http.HttpObjectAggregator;
+import io.netty.handler.codec.http.HttpServerCodec;
+import io.netty.handler.codec.http.websocketx.WebSocketServerProtocolHandler;
+import io.netty.handler.codec.http.websocketx.extensions.compression.WebSocketServerCompressionHandler;
+import io.netty.handler.stream.ChunkedWriteHandler;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
 
 /**
  * @version 1.0
@@ -13,18 +24,28 @@ import io.netty.handler.codec.string.StringEncoder;
  * @Date 2025/4/2 17:04
  * @注释 netty初始化
  */
-public class NettyInitializer extends ChannelInitializer<NioSocketChannel> {
-    @Override
-    protected void initChannel(NioSocketChannel channel) throws Exception {
-        channel.pipeline().addLast(new StringDecoder());
-        channel.pipeline().addLast(new StringEncoder());
-        channel.pipeline().addLast(new DemoStringInboundHandler());
-    }
+@Component
+public class NettyInitializer extends ChannelInitializer<SocketChannel> {
+    @Resource
+    private UserDatas userDatas;
 
     @Override
-    public void channelActive(ChannelHandlerContext ctx) throws Exception {
-        System.out.println("【服务端】：" + ctx.channel().remoteAddress() + "上线了");
+    protected void initChannel(SocketChannel channel) throws Exception {
+        ChannelPipeline pipeline = channel.pipeline();
+        // 1.HTTP 服务基础：解码/聚合
+        pipeline.addLast(new HttpServerCodec())// 添加HTTP编解码器
+                .addLast(new HttpObjectAggregator(1024*64));// 聚合HTTP消息，最大64KB
+        // 授权拦截器：在握手前拦截并校验
+        pipeline.addLast(new WebSocketInterceptor(userDatas)) // 授权拦截器
+                .addLast(new ChannelActiveHandler()); // 连接建立处理器
+        // 2.WebSocket协议：握手 + 压缩（先压缩，再握手）
+        pipeline.addLast(new WebSocketServerCompressionHandler())  // 添加WebSocket消息压缩处理器
+                .addLast(new WebSocketServerProtocolHandler("/tim")) // 添加WebSocket握手处理器
+                .addLast(new WebSocketFrameHandler());  // 处理WebSocket帧 -- text帧转为ByteBuf
+        // 3.TMessage消息处理
+        pipeline.addLast(new TMessageDecoder())// 添加TMessage解码器 ByteBuf -> TMessage
+                .addLast(new TMessageEncoder())// 添加TMessage编码器 TMessage -> TextWebsocketFrame
+                .addLast(new TMessageHandler()) // 添加TMessage业务处理器
+                .addLast(new GlobalExceptionHandler()); // 添加全局异常处理器
     }
-
-
 }

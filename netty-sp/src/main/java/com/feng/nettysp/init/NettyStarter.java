@@ -5,10 +5,12 @@ import com.feng.nettysp.runner.InitCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.InitializingBean;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
+import javax.annotation.Resource;
 
 /**
  * @version 1.0
@@ -18,17 +20,11 @@ import javax.annotation.PostConstruct;
  */
 @Component
 public class NettyStarter implements InitializingBean {
-    // @Override
-    // public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
-    //     InitCode.startMethod("BeanPostProcessor接口 BeforeInitialization");
-    //     return BeanPostProcessor.super.postProcessBeforeInitialization(bean, beanName);
-    // }
-    //
-    // @Override
-    // public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
-    //     InitCode.startMethod("BeanPostProcessor接口 AfterInitialization");
-    //     return BeanPostProcessor.super.postProcessAfterInitialization(bean, beanName);
-    // }
+    @Value("${websocket.port}")
+    private int port;
+
+    @Resource
+    private NettyWebsocketServer server;
 
     @Override
     public void afterPropertiesSet() throws Exception {
@@ -39,10 +35,9 @@ public class NettyStarter implements InitializingBean {
     public void init() {
         InitCode.startMethod("@PostConstruct");
 
-        NettyWebsocketServer server = NettyWebsocketServer.getInstance();
+        if ( port != 0 ) server.setPort(port);
         // 新开一个线程启动Netty服务
         //NettyServer.start();
-        new Thread(server::start)
-                .start();
+        new Thread(server::start).start();
     }
 }

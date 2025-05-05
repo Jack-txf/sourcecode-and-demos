@@ -1,14 +1,12 @@
-package com.feng.nettysp.init;
+package com.feng.nettysp.runner;
 
-import com.feng.nettysp.runner.InitCode;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
-import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 
 /**
- * @Description:
+ * @Description: 测试BeanPostProcessor的作用
  * @Author: txf
  * @Date: 2025/4/4
  */
@@ -18,6 +16,11 @@ public class PostBean implements BeanPostProcessor {
     public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
         InitCode.startMethod("BeanPostProcessor接口 BeforeInitialization");
         return bean;
+    }
+
+    @Override
+    public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+        return BeanPostProcessor.super.postProcessAfterInitialization(bean, beanName);
     }
 
     @PostConstruct
