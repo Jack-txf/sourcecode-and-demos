@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * @Description: channel管理器
+ * @Description: netty_channel管理器
  * @Author: txf
  * @Date: 2025/5/5
  */
