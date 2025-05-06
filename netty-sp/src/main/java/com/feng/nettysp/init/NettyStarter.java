@@ -19,7 +19,7 @@ import javax.annotation.Resource;
  * @注释 Netty启动器
  */
 @Component
-public class NettyStarter implements InitializingBean {
+public class NettyStarter implements InitializingBean { // 这里实现InitializingBean接口，是为了分析springboot启动流程的，此处不必理会
     @Value("${websocket.port}")
     private int port;
 

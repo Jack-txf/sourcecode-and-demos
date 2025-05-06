@@ -12,7 +12,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * @Description: 用户数据
+ * @Description: 用户数据--模拟redis、mysql的数据操作
  * @Author: txf
  * @Date: 2025/5/4
  */
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 public class UserDatas {
     private Map<String, User> userData = null;
 
-    private Map<String, User> hasLoginUser = null; // 已登录的用户
+    private Map<String, User> hasLoginUser = null; // 已登录的用户: uid -- User的映射
     private Map<String, String> tokenMap = null; // token与uid的映射
 
     public User getUserById( String uid ) {

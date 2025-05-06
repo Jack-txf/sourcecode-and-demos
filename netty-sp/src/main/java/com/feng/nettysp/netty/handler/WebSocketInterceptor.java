@@ -2,7 +2,7 @@ package com.feng.nettysp.netty.handler;
 
 import com.feng.nettysp.entity.User;
 import com.feng.nettysp.init.UserDatas;
-import com.feng.nettysp.netty.TMessage;
+import com.feng.nettysp.netty.ChannelAttributeKeys;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
@@ -23,17 +23,12 @@ public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRe
     }
 
     @Override
-    public void channelActive(ChannelHandlerContext ctx) throws Exception {
-        super.channelActive(ctx);
-    }
-
-    @Override
     protected void channelRead0(ChannelHandlerContext ctx, FullHttpRequest request) throws Exception {
         // 1. 检查是否为 WebSocket 握手请求
         if (isWebSocketUpgrade(request)) {
             // 2. 验证权限
-            if (authorize(request)) {
-                // 3. 验证通过，将请求传递给下一个处理器（WebSocketServerProtocolHandler）
+            if (authorize(ctx, request)) {
+                // 3. 验证通过，将请求传递给下一个处理器
                 ctx.fireChannelRead(request.retain());
             } else {
                 // 4. 验证失败，返回 401 并关闭连接
@@ -76,11 +71,15 @@ public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRe
     }
 
     // 鉴权
-    private boolean authorize(FullHttpRequest req) {
+    private boolean authorize(ChannelHandlerContext ctx, FullHttpRequest req) {
         String token = req.headers().get("tim-token");
         if (token != null ) {
             User user = userDatas.parseUserByToken(token);
-            return user != null; // 说明登录了
+            if (user != null) { // 说明登录了
+                ctx.channel().attr(ChannelAttributeKeys.USER_ID).set(user.getUid());
+                return true;
+            }
+            return false;
         }
         // 从URI中提取：?token=xxx
         // QueryStringDecoder decoder = new QueryStringDecoder(req.uri());

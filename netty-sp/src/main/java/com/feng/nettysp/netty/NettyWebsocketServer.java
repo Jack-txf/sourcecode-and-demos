@@ -21,7 +21,6 @@ import lombok.Getter;
 public class NettyWebsocketServer {
     private int port = 19999;
     private NettyInitializer nettyInitializer;
-
     @Getter
     private static final NettyWebsocketServer instance = new NettyWebsocketServer();
 
