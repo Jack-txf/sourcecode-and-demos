@@ -17,20 +17,20 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 @Configuration
-// @ComponentScan("com.feng.springioc") // 循环依赖分析 && IOC分析
+@ComponentScan("com.feng.springioc") // 循环依赖分析 && IOC分析
 //@ComponentScan("com.feng.springaop") // spring-aop分析
 //@ComponentScan("com.feng.springconsdi") // 构造器注入分析
 //@ComponentScan("com.feng.springCaseAnalysis") // spring-- Transactional 结合 自定义 Advice 分析
-@ComponentScan("com.feng.importCase") // @Import注解 && 容器关闭(销毁bean)测试
+// @ComponentScan("com.feng.importCase") // @Import注解 && 容器关闭(销毁bean)测试
 @EnableAspectJAutoProxy
 //@EnableAspectJAutoProxy(proxyTargetClass = true) // cglib
 public class Main {
     public static void main(String[] args) {
-        //xunhuan();
+        xunhuan();
         //aop();
         //constructDi();
         //springCaseAnalysis();
-        importCase();
+        // importCase();
     }
 
     private static void importCase() {
@@ -94,8 +94,8 @@ public class Main {
         System.out.println(wife.getClass());
 
         // 事件
-        HelloEventPublisher publisher = context.getBean("helloEventPublisher", HelloEventPublisher.class);
-        publisher.publishEvent("事件-common");
-        publisher.publishEvent("事件-VIP");
+        // HelloEventPublisher publisher = context.getBean("helloEventPublisher", HelloEventPublisher.class);
+        // publisher.publishEvent("事件-common");
+        // publisher.publishEvent("事件-VIP");
     }
 }
