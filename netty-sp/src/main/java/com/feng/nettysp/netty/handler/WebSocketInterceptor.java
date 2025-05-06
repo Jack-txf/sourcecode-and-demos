@@ -48,6 +48,7 @@ public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRe
 
     private void handleHttpRequest(ChannelHandlerContext ctx, FullHttpRequest request) {
         // 处理普通 HTTP 请求（可选）
+        log.info("收到普通HTTP请求：{}", request.uri());
         FullHttpResponse response = new DefaultFullHttpResponse(
                 HttpVersion.HTTP_1_1,
                 HttpResponseStatus.OK,
@@ -80,9 +81,12 @@ public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRe
         if (token != null ) {
             User user = userDatas.parseUserByToken(token);
             if (user != null) { // 说明登录了
-                //ctx.channel().attr(ChannelAttributeKeys.USER_ID).set(user.getUid());
-                log.info("用户 {} 连接TIM成功", user.getUsername());
-                channelManager.addUserChannel(user.getUid(), ctx.channel());
+                // 方式二: 给下一个处理器来处理--这里通过给channel添加一个附件，附件内容是userId
+                ctx.channel().attr(ChannelAttributeKeys.USER_ID).set(user.getUid()); // 给这个channel绑定一个附件
+
+                // 方式一：认证通过后就放入channel
+                //log.info("用户 {} 连接TIM成功", user.getUsername());
+                //channelManager.addUserChannel(user.getUid(), ctx.channel());
                 return true;
             }
             return false;

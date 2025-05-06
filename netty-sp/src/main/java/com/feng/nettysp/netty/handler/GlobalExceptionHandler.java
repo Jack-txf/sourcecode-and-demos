@@ -19,6 +19,7 @@ public class GlobalExceptionHandler extends ChannelInboundHandlerAdapter {
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
         // 记录日志并关闭连接
+        cause.printStackTrace();
         log.error("全局异常: {}", cause.getMessage());
         channelManager.removeUserChannel(ctx.channel());
         ctx.close();
