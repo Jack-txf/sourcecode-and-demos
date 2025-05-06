@@ -33,7 +33,9 @@ public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRe
             // 2. 验证权限
             if (authorize(ctx, request)) {
                 // 3. 验证通过，将请求传递给下一个处理器
-                ctx.fireChannelRead(request.retain());
+                request.retain();
+                System.out.println("WebSocketInterceptor " + request.content().refCnt());
+                ctx.fireChannelRead(request);
             } else {
                 // 4. 验证失败，返回 401 并关闭连接
                 sendUnauthorizedResponse(ctx, request);

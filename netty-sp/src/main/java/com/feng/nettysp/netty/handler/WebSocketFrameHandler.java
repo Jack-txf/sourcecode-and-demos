@@ -1,7 +1,5 @@
 package com.feng.nettysp.netty.handler;
 
-import com.alibaba.fastjson2.JSON;
-import com.feng.nettysp.netty.TMessage;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
@@ -16,6 +14,7 @@ public class WebSocketFrameHandler extends SimpleChannelInboundHandler<TextWebSo
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, TextWebSocketFrame msg) throws Exception {
         ByteBuf content = msg.content().retain(); // 保留引用计数
+        System.out.println("WebSocketFrameHandler " + content.refCnt());
         ctx.fireChannelRead(content);
         // 将WebSocket文本帧转换为TMessage对象
         // TMessage tMsg = JSON.parseObject(msg.text(), TMessage.class);

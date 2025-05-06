@@ -29,7 +29,10 @@ public class ConnectionAccessHandler extends SimpleChannelInboundHandler<FullHtt
             log.info("用户 {} 连接上了TIM！", uid);
             channelManager.addUserChannel(uid, ctx.channel());
         }
-        ctx.fireChannelRead(msg.retain()); // 传递给下一个处理器
+        int i = msg.content().refCnt();
+        msg.retain();
+        System.out.println(" ConnectionAccessHandler " + i);
+        ctx.fireChannelRead(msg); // 传递给下一个处理器
     }
 
     // 检查是否为 WebSocket 握手请求
