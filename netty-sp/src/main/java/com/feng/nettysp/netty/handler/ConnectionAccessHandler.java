@@ -18,16 +18,16 @@ public class ConnectionAccessHandler extends ChannelInboundHandlerAdapter {
     public ConnectionAccessHandler(ChannelManager channelManager) {
         this.channelManager = channelManager;
     }
-    @Override
-    public void channelRead(ChannelHandlerContext ctx, Object msg) throws Exception {
-        Attribute<String> attr = ctx.channel().attr(ChannelAttributeKeys.USER_ID);
-        String uid = attr.get();
-        if (uid != null) {
-            log.info("用户 {} 连接上了！", uid);
-            channelManager.addUserChannel(uid, ctx.channel());
-        }
-        super.channelRead(ctx, msg);
-    }
+    //@Override
+    //public void channelRead(ChannelHandlerContext ctx, Object msg) throws Exception {
+    //    Attribute<String> attr = ctx.channel().attr(ChannelAttributeKeys.USER_ID);
+    //    String uid = attr.get();
+    //    if (uid != null) {
+    //        log.info("用户 {} 连接上了！", uid);
+    //        channelManager.addUserChannel(uid, ctx.channel());
+    //    }
+    //    super.channelRead(ctx, msg);
+    //}
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {

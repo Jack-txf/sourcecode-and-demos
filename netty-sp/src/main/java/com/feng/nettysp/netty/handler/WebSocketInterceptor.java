@@ -3,6 +3,7 @@ package com.feng.nettysp.netty.handler;
 import com.feng.nettysp.entity.User;
 import com.feng.nettysp.init.UserDatas;
 import com.feng.nettysp.netty.ChannelAttributeKeys;
+import com.feng.nettysp.netty.ChannelManager;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
@@ -18,8 +19,11 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRequest> {
     private final UserDatas userDatas;
-    public WebSocketInterceptor(UserDatas userDatas) {
+    private final ChannelManager channelManager;
+
+    public WebSocketInterceptor(UserDatas userDatas, ChannelManager channelManager) {
         this.userDatas = userDatas;
+        this.channelManager = channelManager;
     }
 
     @Override
@@ -76,7 +80,9 @@ public class WebSocketInterceptor extends SimpleChannelInboundHandler<FullHttpRe
         if (token != null ) {
             User user = userDatas.parseUserByToken(token);
             if (user != null) { // 说明登录了
-                ctx.channel().attr(ChannelAttributeKeys.USER_ID).set(user.getUid());
+                //ctx.channel().attr(ChannelAttributeKeys.USER_ID).set(user.getUid());
+                log.info("用户 {} 连接TIM成功", user.getUsername());
+                channelManager.addUserChannel(user.getUid(), ctx.channel());
                 return true;
             }
             return false;

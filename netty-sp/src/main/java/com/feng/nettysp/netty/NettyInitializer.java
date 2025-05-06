@@ -38,7 +38,7 @@ public class NettyInitializer extends ChannelInitializer<SocketChannel> {
         pipeline.addLast(new HttpServerCodec())// 添加HTTP编解码器
                 .addLast(new HttpObjectAggregator(1024*64));// 聚合HTTP消息，最大64KB
         // 授权拦截器：在握手前拦截并校验
-        pipeline.addLast(new WebSocketInterceptor(userDatas)) // 授权拦截器
+        pipeline.addLast(new WebSocketInterceptor(userDatas, channelManager)) // 授权拦截器
                 .addLast(new ConnectionAccessHandler(channelManager)); // 连接建立处理器
         // 2.WebSocket协议：握手 + 压缩（先压缩，再握手）
         pipeline.addLast(new WebSocketServerCompressionHandler())  // 添加WebSocket消息压缩处理器 【入站出站】
@@ -47,7 +47,7 @@ public class NettyInitializer extends ChannelInitializer<SocketChannel> {
         // 3.TMessage消息处理
         pipeline.addLast(new TMessageDecoder())// 添加TMessage解码器 ByteBuf -> TMessage
                 .addLast(new TMessageEncoder())// 添加TMessage编码器 TMessage -> TextWebsocketFrame
-                .addLast(new TMessageHandler()) // 添加TMessage业务处理器
+                .addLast(new TMessageHandler(channelManager)) // 添加TMessage业务处理器
                 .addLast(new GlobalExceptionHandler(channelManager)); // 添加全局异常处理器
     }
 }
