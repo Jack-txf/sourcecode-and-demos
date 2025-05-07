@@ -1,10 +1,14 @@
 package com.feng.nettysp.netty;
 
+import com.feng.nettysp.entity.User;
+import com.feng.nettysp.myenum.MsgType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -17,6 +21,16 @@ import java.util.List;
 @NoArgsConstructor
 public class TMessage implements Serializable {
     private static final long serialVersionUID = 1L;
+
+    public static TMessage buildAddFriendMsg(User u1, User targetUser) {
+        TMessage tMessage = new TMessage();
+        tMessage.setFrom("system");
+        tMessage.setType(MsgType.SYSTEM.getType());
+        tMessage.setContent(u1.getName() + " 请求添加你为好友");
+        tMessage.setTo(Collections.singletonList(targetUser.getUid()));
+        tMessage.setTime(System.currentTimeMillis());
+        return tMessage;
+    }
 
     public TMessage( String systemMsg ) {
         this.type = "1";
