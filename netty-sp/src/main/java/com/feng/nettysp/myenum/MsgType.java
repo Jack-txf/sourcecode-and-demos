@@ -10,7 +10,8 @@ import lombok.Getter;
  */
 public enum MsgType {
     SYSTEM("系统消息", "1"),
-    CHAT("文本消息", "2");
+    CHAT("文本消息", "2"),
+    ACK("ACK", "3");
 
     @Getter
     private final String type;

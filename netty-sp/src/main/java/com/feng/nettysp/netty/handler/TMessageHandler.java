@@ -26,7 +26,10 @@ public class TMessageHandler extends SimpleChannelInboundHandler<TMessage> {
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, TMessage tMessage) throws Exception {
         System.out.println("【服务端收到客户端】：" + tMessage);
-        if ( tMessage.getType().equals(MsgType.CHAT.getIndex())) { // 聊天消息
+        if ( MsgType.ACK.getIndex().equals(tMessage.getType())) { // 客户端的ACK
+            log.info("【服务端收到客户端ACK】：" + tMessage);
+        }
+        else if ( tMessage.getType().equals(MsgType.CHAT.getIndex())) { // 聊天消息
             sendMsg(tMessage);
         } else {
             // 写回试一下 ok的

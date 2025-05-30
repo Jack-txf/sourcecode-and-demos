@@ -2,6 +2,7 @@ package com.feng.nettysp.netty;
 
 import com.feng.nettysp.entity.User;
 import com.feng.nettysp.myenum.MsgType;
+import com.feng.nettysp.utils.IdGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -29,15 +30,19 @@ public class TMessage implements Serializable {
         tMessage.setContent(u1.getName() + " 请求添加你为好友");
         tMessage.setTo(Collections.singletonList(targetUser.getUid()));
         tMessage.setTime(System.currentTimeMillis());
+        tMessage.setMsgId(IdGenerator.nextId() + "");
         return tMessage;
     }
 
     public TMessage( String systemMsg ) {
-        this.type = "1";
+        this.type = MsgType.SYSTEM.getType();
         this.from = "system";
         this.content = systemMsg;
+        this.time = System.currentTimeMillis();
+        this.msgId = IdGenerator.nextId() + "";
     }
 
+    private String msgId; // 消息id ,全局唯一【 如果是ACK,客户端会回传消息的ID】
     private String type; // 消息类型 1:系统消息 2:聊天消息
     private String from; // 消息发送者的id[ 如果是用户就是用户ID,如果是系统消息,那么就是"system" ]
     private List<String> to; // 消息接收者的id
