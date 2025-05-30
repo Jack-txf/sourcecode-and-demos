@@ -26,18 +26,18 @@ public class TMessageHandler extends SimpleChannelInboundHandler<TMessage> {
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, TMessage tMessage) throws Exception {
         System.out.println("【服务端收到客户端】：" + tMessage);
-        if ( MsgType.ACK.getIndex().equals(tMessage.getType())) { // 客户端的ACK
+        if ( MsgType.ACK.getIndex().equals(tMessage.getType())) { // 服务端处理客户端的ACK消息【服务端确认客户端处理ok该消息】
             log.info("【服务端收到客户端ACK】：" + tMessage);
         }
         else if ( tMessage.getType().equals(MsgType.CHAT.getIndex())) { // 聊天消息
-            sendMsg(tMessage);
+            sendMsg(tMessage, ctx);
         } else {
             // 写回试一下 ok的
             ctx.writeAndFlush(tMessage);
         }
     }
 
-    private void sendMsg( TMessage tMessage ) {
+    private void sendMsg( TMessage tMessage, ChannelHandlerContext ctx ) {
         List<String> tos = tMessage.getTo();
         if (tos == null || tos.isEmpty()) {
             log.info("消息发送失败，接收者列表为空");
@@ -45,10 +45,21 @@ public class TMessageHandler extends SimpleChannelInboundHandler<TMessage> {
         }
         if ( tos.size() == 1 ) { // 单聊
             sendSingleton( tMessage);
+            ack(tMessage, ctx);
         } else { // 群聊
             sendGroup(tMessage);
+            ack(tMessage, ctx);
         }
     }
+
+    // 【客户端确认服务端处理ok该消息】
+    private void ack(TMessage tMessage, ChannelHandlerContext ctx ) {
+        // 服务端处理完写回ACK
+        log.info("【服务端处理完写回ACK】：" + tMessage);
+        TMessage ack = TMessage.ServerAck(tMessage.getMsgId());
+        ctx.channel().writeAndFlush(ack);
+    }
+
     // 群聊
     private void sendGroup( TMessage tMessage ) {
         List<String> tos = tMessage.getTo();

@@ -41,6 +41,12 @@ public class TMessage implements Serializable {
         this.time = System.currentTimeMillis();
         this.msgId = IdGenerator.nextId() + "";
     }
+    public static TMessage ServerAck( String msgId ) {
+        TMessage m = new TMessage();
+        m.setType(MsgType.ACK.getType());
+        m.setMsgId(msgId);
+        return m;
+    }
 
     private String msgId; // 消息id ,全局唯一【 如果是ACK,客户端会回传消息的ID】
     private String type; // 消息类型 1:系统消息 2:聊天消息
