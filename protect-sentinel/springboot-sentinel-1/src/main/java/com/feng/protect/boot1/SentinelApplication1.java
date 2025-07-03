@@ -10,26 +10,14 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @注释 应用一
  */
 @SpringBootApplication
-public class Application1 {
+public class SentinelApplication1 {
     public static void main(String[] args) {
         //String appName = "application-123456";
         //String dashboard = "http://localhost:8888";
         //
         //System.setProperty("csp.sentinel.dashboard.server",dashboard);
         //System.setProperty("csp.sentinel.app.name",appName);
-        SpringApplication.run(Application1.class, args);
+        SpringApplication.run(SentinelApplication1.class, args);
     }
 }
-
-//@SpringBootApplication
-//@EnableDiscoveryClient
-//public class GatewayServiceApplication {
-//
-//    public static void main(String[] args) {
-//        System.setProperty("csp.sentinel.dashboard.server","localhost:8080");
-//        System.setProperty("csp.sentinel.app.name","gateway-service");
-//        SpringApplication.run(GatewayServiceApplication.class, args);
-//    }
-//
-//}
 
