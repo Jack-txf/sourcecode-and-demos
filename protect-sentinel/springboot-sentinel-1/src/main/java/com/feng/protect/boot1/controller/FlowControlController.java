@@ -2,10 +2,13 @@ package com.feng.protect.boot1.controller;
 
 import com.alibaba.csp.sentinel.annotation.SentinelResource;
 import com.feng.protect.boot1.blockhandler.HelloBlockHandler;
+import com.feng.protect.boot1.service.ThreadService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
 
 /**
  * @version 1.0
@@ -15,7 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/hello")
-public class HelloController {
+public class FlowControlController {
+    @Resource
+    private ThreadService threadService;
 
     @GetMapping("/heihei/{name}")
     @SentinelResource(value = "hello", blockHandlerClass = {HelloBlockHandler.class}, blockHandler = "helloBlockHandler") // 这个接口被标识为一个资源
@@ -42,16 +47,31 @@ public class HelloController {
 
     defaultFallback 函数默认需要和原方法在同一个类中。若希望使用其他类的函数，则可以指定 fallbackClass 为对应的类的 Class 对象，注意对应的函数必需为 static 函数，否则无法解析。
      */
+    // 测试【排队等待】的流控规则
     @GetMapping("/haha/{name}")
     @SentinelResource(value = "haha", fallback = "hahaFallBack")
     public String haha(@PathVariable("name") String name){
-        System.out.println("hello: heihei: " + name);
+        System.out.println("hello: haha: " + name);
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         return "hello," + name ;
     }
 
     private String hahaFallBack(String name , Throwable e){
         System.out.println("haha: " + e.getMessage());
         return "haha: 被限流了：" + name;
+    }
+
+
+    // 测试【线程数】的流控规则
+    @GetMapping("/thread/{name}")
+    public String thread(@PathVariable("name") String name){
+        System.out.println("hello: thread: " + name);
+        threadService.testThreadService();
+        return "hello," + name ;
     }
 
 }
