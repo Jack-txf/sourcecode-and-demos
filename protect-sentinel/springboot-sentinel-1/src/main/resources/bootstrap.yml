@@ -1,0 +1,38 @@
+server:
+  port: 9999
+spring:
+  application:
+    name: SentinelApplication1
+  cloud:
+    nacos:
+      config:
+        server-addr: 127.0.0.1:8848  # Nacos 地址
+        namespace: 53ae4f59-f5c6-45f1-b0d1-fc27158f75ac # 命名空间
+        group: DEFAULT_GROUP
+        import-check:
+          enabled: false
+    sentinel:
+      transport:
+        dashboard: localhost:15000   # 笔记本电脑10000端口被占用了，所以这里配置为 15000
+#        dashboard: localhost:10000   # Sentinel 控制台地址
+        port: 8719
+      eager: true                   # 立即初始化 Sentinel
+      datasource:
+        # 流控规则数据源
+        flow-rule:
+          nacos:
+            server-addr: ${spring.cloud.nacos.config.server-addr}
+            namespace: ${spring.cloud.nacos.config.namespace}
+            dataId: sentinel-flow-rules
+            groupId: DEFAULT_GROUP
+            rule-type: flow
+            data-type: json
+        # 熔断规则数据源
+        degrade-rule:
+          nacos:
+            server-addr: ${spring.cloud.nacos.config.server-addr}
+            namespace: ${spring.cloud.nacos.config.namespace}
+            dataId: sentinel-degrade-rules
+            groupId: DEFAULT_GROUP
+            rule-type: degrade
+            data-type: json

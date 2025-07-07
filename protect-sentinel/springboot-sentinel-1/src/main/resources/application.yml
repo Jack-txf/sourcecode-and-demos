@@ -1,15 +1,15 @@
-server:
-  port: 9999
-spring:
-  application:
-    name: SentinelApplication1
-  cloud:
-    sentinel:
-      transport:
-        # 控制台的地址
-        dashboard: localhost:10000
-        # 这里的 spring.cloud.sentinel.transport.port 端口配置会在
-        # 应用对应的机器上启动一个 Http Server，该 Server 会与 Sentinel 控制台做交互。
-        port: 8719
-      eager: true
-      enabled: true
+#server:
+#  port: 9999
+#spring:
+#  application:
+#    name: SentinelApplication1
+#  cloud:
+#    sentinel:
+#      transport:
+#        # 控制台的地址
+#        dashboard: localhost:15000
+#        # 这里的 spring.cloud.sentinel.transport.port 端口配置会在
+#        # 应用对应的机器上启动一个 Http Server，该 Server 会与 Sentinel 控制台做交互。
+#        port: 8719
+#      eager: true
+#      enabled: true
