@@ -15,6 +15,7 @@
     <modules>
         <module>simple-demo</module>
         <module>springboot-sentinel-1</module>
+        <module>seckill-promotion-demo</module>
     </modules>
 
     <properties>
