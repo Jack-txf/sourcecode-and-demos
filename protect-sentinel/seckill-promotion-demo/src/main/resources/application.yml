@@ -14,4 +14,12 @@ spring:
     password: 123456789
     timeout: 3000
     database: 1
+    # redisson
+    redisson:
+      config: |
+        singleServerConfig:
+          address: redis://192.168.110.128:6379
+          password: 123456789
+          timeout: 3000
+          database: 1
 

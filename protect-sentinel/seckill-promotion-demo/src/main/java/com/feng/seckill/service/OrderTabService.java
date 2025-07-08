@@ -2,6 +2,7 @@ package com.feng.seckill.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.feng.seckill.pojo.OrderTab;
+import com.feng.seckill.pojo.dto.SeckillDto;
 
 /**
  * (OrderTab)表服务接口
@@ -11,5 +12,6 @@ import com.feng.seckill.pojo.OrderTab;
  */
 public interface OrderTabService extends IService<OrderTab> {
 
+    String seckillOrder(SeckillDto seckillDto);
 }
 
