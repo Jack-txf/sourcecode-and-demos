@@ -7,6 +7,6 @@ spring:
     sentinel:
       transport:
         port: 8719
-        dashboard: localhost:15000
+        dashboard: localhost:10000
       enabled: true
       eager: true
