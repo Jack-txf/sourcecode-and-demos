@@ -1,0 +1,12 @@
+server:
+  port: 9700
+spring:
+  application:
+    name: hot-params-application
+  cloud:
+    sentinel:
+      transport:
+        port: 8719
+        dashboard: localhost:15000
+      enabled: true
+      eager: true
