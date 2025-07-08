@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.feng.seckill.mapper.GoodsTabDao">
+
+    <resultMap type="com.feng.seckill.pojo.Goods" id="GoodsTabMap">
+        <result property="goodsId" column="goods_id" jdbcType="INTEGER"/>
+        <result property="goodsName" column="goods_name" jdbcType="VARCHAR"/>
+        <result property="sellPrice" column="sell_price" jdbcType="NUMERIC"/>
+        <result property="stock" column="stock" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="modifyTime" column="modify_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+
+    <update id="updateStockBatch">
+        update seckill_db.goods
+        <set>
+            <foreach collection="goods" item="item" separator=",">
+                WHEN goods_id = #{item.goodsId} THEN stock = stock - #{item.seckillStock}
+            </foreach>
+        </set>
+        WHERE goods_id IN
+        <foreach item="item" collection="goods" separator="," open="(" close=")">
+            #{item.goodsId}
+        </foreach>
+    </update>
+
+</mapper>
+

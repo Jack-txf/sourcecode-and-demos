@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.feng.seckill.mapper.PayWaterDao">
+
+    <resultMap type="com.feng.seckill.pojo.PayWater" id="PayWaterMap">
+        <result property="waterId" column="water_id" jdbcType="VARCHAR"/>
+        <result property="orderId" column="order_id" jdbcType="VARCHAR"/>
+        <result property="payType" column="pay_type" jdbcType="INTEGER"/>
+        <result property="payStatus" column="pay_status" jdbcType="INTEGER"/>
+        <result property="payMoney" column="pay_money" jdbcType="NUMERIC"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="modifyTime" column="modify_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 批量插入 -->
+    <insert id="insertBatch" keyProperty="waterId" useGeneratedKeys="true">
+        insert into seckill_db.pay_water(order_idpay_typepay_statuspay_moneycreate_timemodify_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.orderId}#{entity.payType}#{entity.payStatus}#{entity.payMoney}#{entity.createTime}#{entity.modifyTime})
+        </foreach>
+    </insert>
+    <!-- 批量插入或按主键更新 -->
+    <insert id="insertOrUpdateBatch" keyProperty="waterId" useGeneratedKeys="true">
+        insert into seckill_db.pay_water(order_idpay_typepay_statuspay_moneycreate_timemodify_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.orderId}#{entity.payType}#{entity.payStatus}#{entity.payMoney}#{entity.createTime}#{entity.modifyTime})
+        </foreach>
+        on duplicate key update
+order_id = values(order_id) pay_type = values(pay_type) pay_status = values(pay_status) pay_money = values(pay_money) create_time = values(create_time) modify_time = values(modify_time)     </insert>
+
+</mapper>
+
