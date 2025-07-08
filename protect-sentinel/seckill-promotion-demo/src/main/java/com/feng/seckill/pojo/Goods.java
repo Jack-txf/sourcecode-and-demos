@@ -20,7 +20,7 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@TableName("act_goods")
+@TableName("goods_tab")
 public class Goods implements Serializable {
     private static final long serialVersionUID = 1L;
 //商品ID

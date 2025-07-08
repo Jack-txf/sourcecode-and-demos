@@ -1,5 +1,6 @@
 package com.feng.seckill.pojo.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,10 +24,13 @@ public class ActivityInfo implements Serializable {
     //秒杀活动名称
     private String activityName;
     //活动开始时间
+    @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
     private Date startTime;
     //活动结束时间
+    @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
     private Date endTime;
     //活动最开始展示给用户的时间
+    @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
     private Date showTime;
 
     private List<SeckillGood> seckillGoods;

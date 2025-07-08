@@ -13,16 +13,18 @@
 
 
     <update id="updateStockBatch">
-        update seckill_db.goods
-        <set>
-            <foreach collection="goods" item="item" separator=",">
-                WHEN goods_id = #{item.goodsId} THEN stock = stock - #{item.seckillStock}
+        update seckill_db.goods_tab
+        SET stock =
+            CASE goods_id
+            <foreach collection="goods" item="item">
+                WHEN #{item.goodsId} THEN stock - #{item.stock}
             </foreach>
-        </set>
+            END
         WHERE goods_id IN
         <foreach item="item" collection="goods" separator="," open="(" close=")">
             #{item.goodsId}
         </foreach>
+
     </update>
 
 </mapper>
