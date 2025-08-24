@@ -25,5 +25,6 @@
 
     <mappers>
         <mapper resource="mapper/InventoryMapper.xml" />
+        <mapper resource="mapper/TestMapper.xml" />
     </mappers>
 </configuration>
