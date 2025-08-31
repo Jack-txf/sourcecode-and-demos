@@ -15,4 +15,9 @@ public class Dog {
     public void wangwang() {
         System.out.println("wangwang --- 狗");
     }
+
+    public void noWangwang2() {
+        System.out.println("汪汪~~~~~~~");
+    }
+
 }

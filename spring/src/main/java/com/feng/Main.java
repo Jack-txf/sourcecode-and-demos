@@ -17,8 +17,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 @Configuration
-@ComponentScan("com.feng.springioc") // 循环依赖分析 && IOC分析
-//@ComponentScan("com.feng.springaop") // spring-aop分析
+// @ComponentScan("com.feng.springioc") // 循环依赖分析 && IOC分析
+@ComponentScan("com.feng.springaop") // spring-aop分析
 //@ComponentScan("com.feng.springconsdi") // 构造器注入分析
 //@ComponentScan("com.feng.springCaseAnalysis") // spring-- Transactional 结合 自定义 Advice 分析
 // @ComponentScan("com.feng.importCase") // @Import注解 && 容器关闭(销毁bean)测试
@@ -26,8 +26,8 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 //@EnableAspectJAutoProxy(proxyTargetClass = true) // cglib
 public class Main {
     public static void main(String[] args) {
-        xunhuan();
-        //aop();
+        // xunhuan();
+        aop();
         //constructDi();
         //springCaseAnalysis();
         // importCase();
@@ -65,15 +65,16 @@ public class Main {
         ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
         Dog dog = context.getBean("dog", Dog.class);
         dog.wangwang();
+        dog.noWangwang2();
         System.out.println(dog.getClass().getName());
 
-        Life impl = context.getBean("lifeImpl", Life.class);
-        impl.wangwang();
-        System.out.println(impl.getClass().getName());
-
-        Cat cat = context.getBean("cat", Cat.class);
-        cat.miaomiao();
-        System.out.println(cat.getClass().getName());
+        // Life impl = context.getBean("lifeImpl", Life.class);
+        // impl.wangwang();
+        // System.out.println(impl.getClass().getName());
+        //
+        // Cat cat = context.getBean("cat", Cat.class);
+        // cat.miaomiao();
+        // System.out.println(cat.getClass().getName());
     }
 
     private static void xunhuan() {
